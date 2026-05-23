@@ -3,13 +3,14 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   width: 100%;
-  padding: 10px 32px;
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  padding: 18px 32px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 20px 50px rgba(210, 145, 235, 0.18);
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
 }
 
 .nav-left {
@@ -28,7 +29,12 @@
   height: 48px;
   width: auto;
   object-fit: contain;
-  transition: transform var(--transition-fast) ease;
+  transition: transform var(--transition-fast) ease, filter var(--transition-fast) ease;
+}
+
+.logo img:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 16px rgba(255,95,191,0.42));
 }
 
 .nav-links {
@@ -43,16 +49,17 @@
 }
 
 .nav-links li a {
-  color: var(--text);
+  color: #36234e;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  transition: color var(--transition-fast) ease, transform var(--transition-fast) ease;
+  letter-spacing: 0.08em;
+  transition: color var(--transition-fast) ease, transform var(--transition-fast) ease, text-shadow var(--transition-fast) ease;
 }
 
 .nav-links li a:hover {
   color: var(--accent-1);
   transform: translateY(-2px);
+  text-shadow: 0 0 10px rgba(255,95,191,0.18);
 }
 
 .nav-right {

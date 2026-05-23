@@ -1,36 +1,35 @@
 .about-us {
-  padding: 80px 24px;
-  background: linear-gradient(180deg, rgba(9, 11, 16, 0.95) 0%, rgba(9, 11, 16, 0.9) 100%);
-  color: #f7f3eb;
+  padding: 64px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2d1e47;
 }
 
 .about-us__content {
   max-width: 740px;
-  margin: 0 auto 48px;
+  margin: 0 auto 36px;
   text-align: center;
-  animation: fadeInUp 0.9s ease both;
 }
 
 .about-us__eyebrow {
-  color: #f9c28b;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  color: var(--accent-1);
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   display: inline-block;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .about-us__title {
-  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
   margin: 0;
-  color: #fff;
+  color: var(--text);
 }
 
 .about-us__text {
-  margin: 24px auto 0;
-  max-width: 620px;
-  color: #d0c5bc;
-  line-height: 1.85;
+  margin: 18px auto 0;
+  max-width: 680px;
+  color: var(--muted);
+  line-height: 1.7;
   font-size: 1rem;
 }
 
@@ -43,17 +42,19 @@
 }
 
 .about-us__card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 95, 191, 0.16);
+  border-radius: 24px;
   padding: 28px;
-  min-height: 220px;
+  min-height: 200px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
-  animation: fadeIn 0.9s ease both;
+  box-shadow: 0 24px 60px rgba(147, 78, 196, 0.12);
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease, border-color var(--transition-fast) ease;
 }
+
+.about-us__card:hover { transform: translateY(-8px); box-shadow: 0 28px 70px rgba(255, 95, 191, 0.18); border-color: rgba(255, 95, 191, 0.28); }
 
 .about-us__card h3 {
   margin: 0 0 14px;
@@ -85,24 +86,4 @@
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* Uses global reveal animations for entrance */

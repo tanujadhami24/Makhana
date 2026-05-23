@@ -1,7 +1,7 @@
 .footer {
-  background-color: var(--bg);
+  background: transparent;
   color: var(--muted);
-  padding: 80px 5% 40px;
+  padding: 64px 5% 40px;
   font-family: inherit;
   border-top: 1px solid var(--border);
 }
@@ -48,13 +48,13 @@
 
 .footer-socials a {
   color: var(--muted);
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition: color var(--transition-fast) ease, transform var(--transition-fast) ease;
   display: inline-block;
 }
 
 .footer-socials a:hover {
-  color: var(--accent);
-  transform: translateY(-3px);
+  color: var(--accent-1);
+  transform: translateY(-4px);
 }
 
 .footer-list {
@@ -75,12 +75,10 @@
 .footer-list a {
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color var(--transition-fast) ease;
 }
 
-.footer-list a:hover {
-  color: var(--accent);
-}
+.footer-list a:hover { color: var(--accent-2); }
 
 .footer-bottom {
   max-width: 1400px;

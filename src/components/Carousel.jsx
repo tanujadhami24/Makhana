@@ -34,7 +34,7 @@ function Carousel() {
       <div style={{position:'relative'}}>
         <img src={images[current]} className="carousel-img" alt="carousel slide" />
         <button
-          className="carousel-cta"
+          className="carousel-cta pulse-on-hover"
           onClick={() => {
             const target = document.querySelector('.flavor-highlights');
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
