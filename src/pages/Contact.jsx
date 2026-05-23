@@ -1,40 +1,34 @@
-import React from "react";
+import React, { useState } from "react";
+import Footer from "../components/Footer";
 
-function Contact({ onBack }) {
+export default function Contact({ onBack }) {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Thanks! We'll get back to you soon.");
+  };
+
   return (
-    <main className="page-shell page-contact">
-      <div className="page-header">
-        <button className="page-back-btn" onClick={onBack}>&larr; Back to Home</button>
-        <div className="page-intro">
-          <span className="eyebrow">Get in Touch</span>
-          <h1>Join the snack squad.</h1>
-          <p>Questions, collabs, or custom flavor requests? We got you.</p>
-        </div>
-      </div>
+    <div style={{paddingBottom: '80px'}}>
+      <header style={{padding: '28px 24px'}}>
+        <button onClick={onBack} style={{background:'transparent',border:'none',color:'#fff',fontWeight:700,cursor:'pointer'}}>← Back</button>
+      </header>
 
-      <section className="contact-grid">
-        <div className="contact-card contact-card--info">
-          <h2>Need a bulk order?</h2>
-          <p>Let us help you plan the perfect snack drop for your crew, event, or brand collab.</p>
-          <ul>
-            <li>Call: +91 98765 43210</li>
-            <li>Email: hello@makhana.com</li>
-          </ul>
-        </div>
+      <main style={{maxWidth: 900, margin: '24px auto', padding: '0 24px'}}>
+        <h1>Contact Us</h1>
+        <p>Have a question or want to collaborate? Drop us a message.</p>
+        <form onSubmit={handleSubmit} style={{display:'grid',gap:12,marginTop:12}}>
+          <input placeholder="Your name" value={form.name} onChange={(e)=>setForm({...form,name:e.target.value})} required />
+          <input placeholder="Email" value={form.email} onChange={(e)=>setForm({...form,email:e.target.value})} required />
+          <textarea placeholder="Message" value={form.message} onChange={(e)=>setForm({...form,message:e.target.value})} rows={6} required />
+          <div>
+            <button type="submit" style={{padding:'10px 18px', fontWeight:700}}>Send message</button>
+          </div>
+        </form>
+      </main>
 
-        <div className="contact-card contact-card--form">
-          <h2>Quick message</h2>
-          <p>Tell us what you want and we’ll get back in a flash.</p>
-          <form className="contact-form" onSubmit={(e) => { e.preventDefault(); alert('Message sent! We will be in touch soon.'); onBack(); }}>
-            <input type="text" name="name" placeholder="Your name" required />
-            <input type="email" name="email" placeholder="Your email" required />
-            <textarea name="message" rows="5" placeholder="What are you craving?" required />
-            <button type="submit" className="contact-submit">Send Message</button>
-          </form>
-        </div>
-      </section>
-    </main>
+      <Footer />
+    </div>
   );
 }
-
-export default Contact;

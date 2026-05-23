@@ -1,5 +1,5 @@
 .flavor-highlights {
-  padding: 72px 24px 48px;
+  padding: 64px 20px 44px;
   background: transparent;
 }
 
@@ -12,54 +12,58 @@
 .flavor-highlights__eyebrow {
   display: inline-block;
   margin-bottom: 12px;
-  color: #f7c28c;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  color: var(--accent-solid);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .flavor-highlights__title {
   margin: 0;
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  color: #fff8f0;
-  font-weight: 800;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  color: var(--text);
+  font-weight: 900;
+  letter-spacing: -0.02em;
 }
 
 .flavor-highlights__subtitle {
-  margin: 16px auto 0;
-  max-width: 640px;
-  color: #c0b6aa;
-  line-height: 1.7;
+  margin: 12px auto 0;
+  max-width: 720px;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .flavor-highlights__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px;
+  gap: 28px;
   max-width: 1400px;
-  margin: 0 auto;
+  margin: 18px auto 0;
 }
 
 .flavor-card {
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.55);
   text-align: center;
   will-change: transform, opacity;
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform var(--transition-medium) cubic-bezier(.2,.9,.3,1), box-shadow var(--transition-medium);
+  border-radius: 16px;
 }
 
 .flavor-card:hover {
-  transform: translateY(-15px) scale(1.03); /* Popping out effect */
+  transform: translateY(-12px) scale(1.035);
+  box-shadow: 0 22px 60px rgba(107,227,255,0.06), 0 6px 20px rgba(0,0,0,0.6);
+  border-color: var(--neon);
 }
 
 .flavor-card__image-wrapper {
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 24px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-  margin-bottom: 24px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px var(--accent-soft);
+  margin-bottom: 18px;
 }
 
 .flavor-card__image {
@@ -75,9 +79,9 @@
 
 .flavor-card__body h3 {
   margin: 0 0 8px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .flavor-card__body p {
@@ -93,33 +97,27 @@
 }
 
 .flavor-highlights__discover-btn {
-  background: transparent;
-  color: #fff8f0;
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color: #07101a;
   border: none;
   font-family: inherit;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 24px;
-  border-bottom: 2px solid transparent;
-  transition: all 0.3s ease;
-  text-transform: capitalize;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+  text-transform: none;
 }
 
-.flavor-highlights__discover-btn span {
-  transition: transform 0.3s ease;
-}
+.flavor-highlights__discover-btn:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(107,227,255,0.08); }
 
-.flavor-highlights__discover-btn:hover {
-  color: var(--accent, #e54b4f);
-}
+.flavor-highlights__discover-btn span { transition: transform var(--transition-fast) ease; }
 
-.flavor-highlights__discover-btn:hover span {
-  transform: translateX(6px);
-}
+.flavor-highlights__discover-btn:hover span { transform: translateX(6px); }
 
 @media (max-width: 1080px) {
   .flavor-highlights__grid {

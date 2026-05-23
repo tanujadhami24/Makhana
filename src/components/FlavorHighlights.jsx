@@ -93,7 +93,7 @@ function FlavorHighlights({ onFlavorClick }) {
   };
 
   return (
-    <section className="flavor-highlights" ref={sectionRef}>
+    <section className="flavor-highlights reveal reveal-up" ref={sectionRef}>
       <div className="flavor-highlights__intro">
         <p className="flavor-highlights__eyebrow">Fresh N'Tasty!</p>
         <h2 className="flavor-highlights__title">Our Flavors</h2>
@@ -102,7 +102,7 @@ function FlavorHighlights({ onFlavorClick }) {
         </p>
       </div>
 
-      <div className="flavor-highlights__grid">
+      <div className="flavor-highlights__grid reveal-stagger">
         {flavors.map((flavor, index) => (
           <div key={flavor.title} style={getCardStyle(index)}>
             <article

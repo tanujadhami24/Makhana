@@ -5,14 +5,14 @@ import img1 from "../assets/carousel/img1.jpg";
 import img2 from "../assets/carousel/img2.jpg";
 import img3 from "../assets/carousel/img3.jpg";
 
-function Carousel({ onShopClick }) {
+function Carousel() {
   const images = [img1, img2, img3];
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % images.length);
-    }, 3500);
+    }, 3000);
 
     return () => clearInterval(interval);
   }, [images.length]);
@@ -28,18 +28,22 @@ function Carousel({ onShopClick }) {
   };
 
   return (
-    <div className="carousel">
-      <div className="carousel-overlay">
-        <div className="carousel-copy">
-          <span className="eyebrow">Snack smarter</span>
-          <h1>Glow up your snack game.</h1>
-          <p>Fresh, crunchy makhana made for the hustle, the hangouts, and the health flex.</p>
-          <button className="carousel-cta" onClick={onShopClick}>Shop the vibe</button>
-        </div>
+    <div className="carousel reveal reveal-fade">
+      <button className="prev" onClick={prevSlide}>‹</button>
+
+      <div style={{position:'relative'}}>
+        <img src={images[current]} className="carousel-img" alt="carousel slide" />
+        <button
+          className="carousel-cta"
+          onClick={() => {
+            const target = document.querySelector('.flavor-highlights');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+        >
+          See Flavors
+        </button>
       </div>
 
-      <button className="prev" onClick={prevSlide}>‹</button>
-      <img src={images[current]} className="carousel-img" alt="carousel slide" />
       <button className="next" onClick={nextSlide}>›</button>
     </div>
   );

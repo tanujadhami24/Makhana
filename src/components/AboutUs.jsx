@@ -3,7 +3,7 @@ import "./AboutUs.css";
 
 function AboutUs() {
   return (
-    <section id="about-us" className="about-us">
+    <section id="about-us" className="about-us reveal reveal-up">
       <div className="about-us__content">
         <span className="about-us__eyebrow">Our Story</span>
         <h2 className="about-us__title">About Us</h2>
@@ -19,7 +19,7 @@ function AboutUs() {
         </p>
       </div>
 
-      <div className="about-us__cards">
+      <div className="about-us__cards reveal-stagger">
         <div className="about-us__card about-us__card--one">
           <h3>Handcrafted Quality</h3>
           <p>Freshly roasted and gently seasoned to preserve every natural flavor.</p>

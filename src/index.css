@@ -1,14 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@300;400;700;800&display=swap');
+
 :root {
-  --bg: #0d0f1a;
-  --surface: rgba(13, 15, 26, 0.94);
-  --surface-strong: rgba(20, 27, 48, 0.98);
-  --text: #f8fbff;
-  --muted: #a2b6cc;
-  --accent: #48ffd6;
-  --accent-soft: rgba(72, 255, 214, 0.18);
-  --accent-secondary: #ff68b3;
-  --border: rgba(255, 255, 255, 0.08);
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  /* Gen Z theme variables */
+  --bg: linear-gradient(180deg,#0b0f1a 0%, #071027 55%, #050617 100%);
+  --surface: #0f1826;
+  --surface-strong: #121826;
+  --text: #f8f9fb;
+  --muted: #b6c0cc;
+  --accent-1: #ff6bcd; /* pink */
+  --accent-2: #6be3ff; /* aqua */
+  --accent: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  --accent-solid: #ff6bcd;
+  --accent-soft: rgba(255,107,205,0.12);
+  --neon: rgba(107,227,255,0.12);
+  --border: rgba(255,255,255,0.06);
+  --shadow: 0 18px 50px rgba(2,6,23,0.6);
+  --brand-font: "Poppins", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --transition-fast: 150ms;
+  --transition-medium: 260ms;
 }
 
 * {
@@ -22,14 +31,15 @@ html, body, #root {
 }
 
 body {
-  font-family: Inter, Arial, sans-serif;
-  background: radial-gradient(circle at top, rgba(72, 255, 214, 0.12), transparent 32%),
-    linear-gradient(180deg, #0b1020 0%, #080b16 58%, #06070d 100%);
+  font-family: var(--brand-font);
+  background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button, input, textarea {
+button, input {
   font: inherit;
 }
 
@@ -38,5 +48,59 @@ button {
 }
 
 ::selection {
-  background: rgba(72, 255, 214, 0.25);
+  background: rgba(107,227,255,0.14);
 }
+
+/* Utility */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+
+.btn-accent {
+  background: var(--accent-solid);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+
+.btn-accent:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(107,227,255,0.12);} 
+
+/* Entry animations */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes revealFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal { opacity: 0; transform-origin: center; }
+.reveal.reveal-up { animation: revealUp 560ms cubic-bezier(.2,.9,.3,1) forwards; }
+.reveal.reveal-fade { animation: revealFade 420ms ease forwards; }
+
+/* Stagger helper: children with data-stagger will stagger based on --i */
+.reveal-stagger > * { opacity: 0; transform: translateY(12px); }
+.reveal-stagger > * { animation: revealUp 560ms cubic-bezier(.2,.9,.3,1) forwards; }
+.reveal-stagger > *:nth-child(1) { animation-delay: 80ms; }
+.reveal-stagger > *:nth-child(2) { animation-delay: 160ms; }
+.reveal-stagger > *:nth-child(3) { animation-delay: 240ms; }
+.reveal-stagger > *:nth-child(4) { animation-delay: 320ms; }
+.reveal-stagger > *:nth-child(5) { animation-delay: 400ms; }
+
+/* Small attention-grabbing micro animation */
+@keyframes pulseAccent {
+  0% { box-shadow: 0 6px 20px rgba(255,107,205,0.06); transform: translateY(0); }
+  50% { box-shadow: 0 18px 48px rgba(107,227,255,0.09); transform: translateY(-2px); }
+  100% { box-shadow: 0 6px 20px rgba(255,107,205,0.06); transform: translateY(0); }
+}
+
+.pulse-on-hover:hover { animation: pulseAccent 900ms ease; }

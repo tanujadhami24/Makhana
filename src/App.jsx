@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./App.css";
 import Navbar from "./components/Navbar";
 import Carousel from "./components/Carousel";
 import FlavorHighlights from "./components/FlavorHighlights";
@@ -16,42 +15,30 @@ import Contact from "./pages/Contact";
 function App() {
   const [page, setPage] = useState("home");
 
-  const renderPage = () => {
-    if (page === "products") {
-      return <Products onBack={() => setPage("home")} />;
-    }
-
-    if (page === "customize") {
-      return <Customize onBack={() => setPage("home")} />;
-    }
-
-    if (page === "legal") {
-      return <Legal onBack={() => setPage("home")} />;
-    }
-
-    if (page === "about") {
-      return <About onBack={() => setPage("home")} />;
-    }
-
-    if (page === "contact") {
-      return <Contact onBack={() => setPage("home")} />;
-    }
-
-    return (
-      <>
-        <Carousel onShopClick={() => setPage("products")} />
-        <FlavorHighlights onFlavorClick={() => setPage("products")} />
-        <CustomizeBanner onCustomizeClick={() => setPage("customize")} />
-        <AboutUs />
-        <SocialFeed />
-      </>
-    );
-  };
-
   return (
-    <div className="app-shell">
+    <div>
       <Navbar setPage={setPage} />
-      {renderPage()}
+      {page === "home" ? (
+        <>
+          <Carousel />
+          <FlavorHighlights onFlavorClick={() => setPage("products")} />
+          <CustomizeBanner onCustomizeClick={() => setPage("customize")} />
+          <AboutUs />
+          <SocialFeed />
+        </>
+      ) : page === "products" ? (
+        <Products onBack={() => setPage("home")} />
+      ) : page === "customize" ? (
+        <Customize onBack={() => setPage("home")} />
+      ) : page === "legal" ? (
+        <Legal onBack={() => setPage("home")} />
+      ) : page === "about" ? (
+        <About onBack={() => setPage("home")} />
+      ) : page === "contact" ? (
+        <Contact onBack={() => setPage("home")} />
+      ) : (
+        <Products onBack={() => setPage("home")} />
+      )}
       <Footer setPage={setPage} />
     </div>
   );
