@@ -1,0 +1,42 @@
+:root {
+  --bg: #0d0f1a;
+  --surface: rgba(13, 15, 26, 0.94);
+  --surface-strong: rgba(20, 27, 48, 0.98);
+  --text: #f8fbff;
+  --muted: #a2b6cc;
+  --accent: #48ffd6;
+  --accent-soft: rgba(72, 255, 214, 0.18);
+  --accent-secondary: #ff68b3;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(circle at top, rgba(72, 255, 214, 0.12), transparent 32%),
+    linear-gradient(180deg, #0b1020 0%, #080b16 58%, #06070d 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(72, 255, 214, 0.25);
+}

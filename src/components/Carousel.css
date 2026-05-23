@@ -1,0 +1,41 @@
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  min-height: 72vh;
+  max-height: 88vh;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(1.05) contrast(1.03);
+  transform: scale(1.02);
+}
+
+/* Buttons */
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}

@@ -1,0 +1,138 @@
+.flavor-highlights {
+  padding: 72px 24px 48px;
+  background: transparent;
+}
+
+.flavor-highlights__intro {
+  max-width: 840px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.flavor-highlights__eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #f7c28c;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.flavor-highlights__title {
+  margin: 0;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  color: #fff8f0;
+  font-weight: 800;
+}
+
+.flavor-highlights__subtitle {
+  margin: 16px auto 0;
+  max-width: 640px;
+  color: #c0b6aa;
+  line-height: 1.7;
+}
+
+.flavor-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.flavor-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  will-change: transform, opacity;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.flavor-card:hover {
+  transform: translateY(-15px) scale(1.03); /* Popping out effect */
+}
+
+.flavor-card__image-wrapper {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  margin-bottom: 24px;
+}
+
+.flavor-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flavor-card__body {
+  padding: 0 10px;
+}
+
+.flavor-card__body h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.flavor-card__body p {
+  margin: 0;
+  color: #b8b2aa;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.flavor-highlights__actions {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.flavor-highlights__discover-btn {
+  background: transparent;
+  color: #fff8f0;
+  border: none;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+}
+
+.flavor-highlights__discover-btn span {
+  transition: transform 0.3s ease;
+}
+
+.flavor-highlights__discover-btn:hover {
+  color: var(--accent, #e54b4f);
+}
+
+.flavor-highlights__discover-btn:hover span {
+  transform: translateX(6px);
+}
+
+@media (max-width: 1080px) {
+  .flavor-highlights__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .flavor-highlights {
+    padding: 56px 16px 32px;
+  }
+
+  .flavor-highlights__grid {
+    grid-template-columns: 1fr;
+  }
+}
